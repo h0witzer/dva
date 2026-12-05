@@ -1,0 +1,60 @@
+# DVA: Declared Vector Archive
+
+An open binary format for 2D manufacturing: laser and waterjet cutting, plotting, engraving,
+routing, sheet metal flats. It carries geometry, units, operations and losses together, so the
+person receiving a file never has to ask the sender what it means. It is meant to replace DXF in
+the way 3MF set out to replace STL.
+
+**Status:** draft 0.1, not yet published. The layouts are complete enough to write files (see the
+fixture), but no reader is conformant yet, and anything may change.
+
+## The Derek test
+
+A DVA file has to let its recipient answer five questions without contacting the sender:
+
+1. How big is it?
+2. What is it made of?
+3. Which geometry means cut?
+4. What precision was intended?
+5. What did the exporter throw away?
+
+If the answer is "ask Derek", the format has failed.
+
+## What is here
+
+| Path | What it is |
+|---|---|
+| [docs/BINARY-LAYOUT.md](docs/BINARY-LAYOUT.md) | The bytes: container, chunks, tables and every row layout, plus validation rules |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Eight architectures measured against each other on traced art, stipple, perforation and a mechanical part, and why the draft is built the way it is |
+| [tools/dva.py](tools/dva.py) | Reference writer and framing dumper (Python standard library only) |
+| [tools/size_model.py](tools/size_model.py) | Writes every drawing in every encoding and prints the size tables |
+| [tools/fixtures.py](tools/fixtures.py) | Builds the fixtures and their dumps |
+| [fixtures/bracket.dva](fixtures/bracket.dva) | A 120 × 80 mm steel bracket: outline, holes, slot, region, part, cut, bends, fit (2,152 bytes) |
+| [fixtures/order.dva](fixtures/order.dva) | A laser order in one export: three parts in 12 ga mild and 12 ga stainless, with quantities, grain and flip rules (2,832 bytes) |
+
+To regenerate: `python tools/size_model.py` for the size tables, `python tools/fixtures.py` for
+the fixtures.
+
+## Decisions so far
+
+| Date | Decision |
+|---|---|
+| 2026-12-05 | Name: **Declared Vector Archive**, extension `.dva`, magic bytes `DVA\0`. |
+| 2026-12-05 | The encoding is binary. Traced-raster DXFs of about 90,000 elements are normal input. |
+| 2026-12-05 | Kerf cutting, mechanical parts and raster engraving have equal priority. |
+| 2026-12-05 | The spec lives in its own repository, not inside any one application. |
+| 2026-12-05 | Architecture: typed tables inside the chunk container ([ARCHITECTURE.md](docs/ARCHITECTURE.md), option B). |
+| 2026-12-05 | Topology folds into geometry: chains share endpoint vertices, and there is no TOPO chunk. |
+| 2026-12-05 | One file holds a whole order: parts as declared objects for nesting, each with its own holes and islands, quantity, stock (overriding the file's default), grain rule and flip rule. |
+
+## Open decisions
+
+See [ARCHITECTURE.md](docs/ARCHITECTURE.md#still-open): collections with opt-in member ids;
+when to add a codec; the integer grid; and the licence, which is not chosen yet.
+
+## Origin
+
+DVA began as a joke specification posted on the SolidCraft Discord, "DVA: Derek Van Allen
+Drawing Archive", which turned Derek Van Allen's objections to STL and DXF into design
+requirements. The joke had the requirements right. The initials stay as a dedication; naming the
+format after Derek does not imply his endorsement.

@@ -1,0 +1,25 @@
+DVA 0.1  header 16 B  file 2152 B
+@16        DOCS  required  schema 1  160 B  crc ok
+           STRS         45 x B
+           DOC           1 x 64 B rows
+           -> units mm, resolution 1e-06, grid quantum 0
+@208       GEOM  required  schema 1  1208 B  crc ok
+           VF64         12 x 16 B rows
+           BULG         12 x 8 B rows
+           CHN           2 x 56 B rows
+           CIRC          4 x 24 B rows
+           CIR           4 x 32 B rows
+           LSEG          2 x 32 B rows
+           LIN           2 x 32 B rows
+           OREF          6 x 16 B rows
+           LOOP          6 x 16 B rows
+           REG           1 x 24 B rows
+@1448      MFGI  optional  schema 1  624 B  crc ok
+           STRS         59 x B
+           STK           1 x 56 B rows
+           MREF          4 x 8 B rows
+           PART          1 x 64 B rows
+           OP            1 x 64 B rows
+           BND           2 x 64 B rows
+           FIT           1 x 48 B rows
+@2104      DEND  required  schema 1  16 B  crc ok

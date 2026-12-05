@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
 """Encodes the same drawings as DXF and as each candidate DVA architecture, and prints the sizes.
 
     python tools/size_model.py    # the tables quoted in docs/ARCHITECTURE.md

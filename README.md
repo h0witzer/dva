@@ -53,6 +53,15 @@ the fixtures.
 See [ARCHITECTURE.md](docs/ARCHITECTURE.md#still-open): collections with opt-in member ids;
 when to add a codec; and the licence, which is not chosen yet.
 
+## Licence and contributing
+
+- The specification is licensed under the [Community Specification License 1.0](COMMUNITY-SPECIFICATION-LICENSE.md):
+  free to copy and implement, with royalty-free patent licences from every contributor.
+- Code and fixtures are `MIT OR Apache-2.0`.
+- Details are in [LICENSE.md](LICENSE.md); how to take part is in [CONTRIBUTING.md](CONTRIBUTING.md)
+  and [GOVERNANCE.md](GOVERNANCE.md).
+- Opening a pull request is agreement to the contributor terms; there is nothing to sign.
+
 ## Origin
 
 DVA began as a joke specification posted on the SolidCraft Discord, "DVA: Derek Van Allen

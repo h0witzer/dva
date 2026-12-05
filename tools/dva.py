@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
 """DVA (Declared Vector Archive) 0.1 draft: reference writer and framing dumper.
 
 Writes the container, DOCS, GEOM, DEFS and MFGI tables exactly as docs/BINARY-LAYOUT.md lays

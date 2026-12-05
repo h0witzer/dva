@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
 """Builds the example files in fixtures/ and their dumps.
 
     python tools/fixtures.py

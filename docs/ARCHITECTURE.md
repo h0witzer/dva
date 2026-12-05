@@ -234,8 +234,8 @@ These change the 0.1 concept text and are set out here so they can be argued one
    smaller.
 4. **Compression later, but the field now.** The chunk header has `codec` and `decoded_len` from
    0.1, with 0 the only valid codec. Delta coding plus a general compressor took the grid trace's
-   vertex data from 680 KB to 77 KB, so a 0.2 codec (delta filter plus zstd) is worth
-   specifying. 0.1 stays easy to implement.
+   vertex data from 680 KB to 77 KB, so a codec (delta filter plus zstd) is worth specifying
+   once the rest of the architecture is settled. 0.1 stays easy to implement.
 5. **Integer grid vertices** are optional, at 8 bytes a vertex against 16. Traced and halftone
    art already lives on a grid. The conversion to `f64` is one specified multiplication, so
    every reader gets the same bits.
@@ -267,9 +267,12 @@ typed-view discipline (C), and it rejects the rest for the reasons above.
 | 2026-12-05 | Architecture B: typed tables inside the chunk container. |
 | 2026-12-05 | Topology folds into GEOM, and there is no TOPO chunk (decision 1). |
 | 2026-12-05 | The integer vertex grid stays in 0.1, opt-in per document (decision 5). |
+| 2026-12-05 | Member ids are opt-in: a collection has one id, and its members get ids only through `MIDS` (decision 2). Grouping carries no meaning ([CONFORMANCE.md](CONFORMANCE.md), section 2). |
+| 2026-12-05 | The compression codec waits until the rest of the architecture is settled; the `codec` field stays reserved at 0 (decision 4). |
+| 2026-12-05 | Licences: the Community Specification License 1.0 for the specification, `MIT OR Apache-2.0` for code and fixtures ([LICENSE.md](../LICENSE.md)). |
+| 2026-12-05 | Conformance rules, the extension registry and the claim to the name ([CONFORMANCE.md](CONFORMANCE.md)). |
 
-## Still open
+## Next
 
-1. **Collections with opt-in member ids?** This redefines "every entity" (decision 2).
-2. **Codec in 0.1 or 0.2?** The draft reserves the field and defers the codec (decision 4).
-3. **Licence** for the spec text and for the code. None is chosen yet.
+The work queued for 0.2 is listed in [BINARY-LAYOUT.md](BINARY-LAYOUT.md), section 16, and the
+conformance suite in [CONFORMANCE.md](CONFORMANCE.md), section 5.

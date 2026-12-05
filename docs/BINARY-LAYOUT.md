@@ -1,5 +1,7 @@
 # DVA 0.1 binary layout (draft)
 
+*Licensed under the [Community Specification License 1.0](../COMMUNITY-SPECIFICATION-LICENSE.md).*
+
 This document gives the exact bytes of a Declared Vector Archive file: the container, the tables
 inside each chunk, and every row layout. [ARCHITECTURE.md](ARCHITECTURE.md) explains why it is
 built this way and which alternatives were measured.
@@ -128,10 +130,14 @@ check that the multiplication does not overflow and that the rows end inside the
   the exporting application.
 - Any reference that names no entity, or names an entity of a kind the field does not allow,
   makes the file invalid.
+- **Grouping carries no meaning.** Whether geometry is written as one collection or as several
+  entities changes storage, not what gets made. Equivalent files give identical results
+  ([CONFORMANCE.md](CONFORMANCE.md), section 2).
 
 ## 7. DOCS: document, units, disclosures
 
-DOCS is required, comes first, and holds `STRS`, `DOC `, and optionally `META` and `DISC`.
+DOCS is required, comes first, and holds `STRS`, `DOC `, and optionally `META`, `DISC` and
+`XUSE`.
 
 ### `DOC ` (64 bytes, exactly one row) (written by tools/dva.py)
 
@@ -182,6 +188,20 @@ reduced, `5` text outlined, `6` metadata dropped, `7` extension dropped, `8` uni
 
 A DXF importer that maps "the red ones are cuts" records kind 9, source 2 or 3. The
 conversation still happened, but now it is written down.
+
+### `XUSE` extension manifest (16 bytes per row)
+
+One row for every extension namespace in the file. It MUST be present whenever the file has an
+EXTN chunk, so a reader can decide from DOCS alone whether it can read the file
+([CONFORMANCE.md](CONFORMANCE.md), section 3.2).
+
+| Offset | Type | Field | Meaning |
+|---:|---|---|---|
+| 0 | `str` | namespace | as in the EXTN chunk's `XNS ` row |
+| 8 | `u32` | version | as in the `XNS ` row |
+| 12 | `u32` | flags | bit 0 `REQUIRED`: equal to the `REQUIRED` flag of that namespace's EXTN chunk |
+
+Every EXTN namespace has exactly one `XUSE` row, and every `XUSE` row has an EXTN chunk.
 
 ## 8. GEOM: geometry
 
@@ -708,11 +728,21 @@ be edited, but manufacturing never depends on rendering a font. This ends the SH
 `u32` height, `index` data_first, `u64` data_len. A preview is a picture, not evidence that the
 drawing is valid.
 
-**EXTN**: `STRS`, one **`XNS `** row (16 bytes): `str` namespace (a URL or reverse-DNS name),
-`u32` version, `u32` reserved. Every other table in the chunk is defined by that namespace.
-With `REQUIRED` set, a reader that does not know the namespace MUST refuse the file and name it.
-Without it, the reader MUST keep the chunk on a lossless save, or tell the user before saving
-without it.
+**EXTN**: `STRS`, one **`XNS `** row (16 bytes): `str` namespace, `u32` version, `u32`
+reserved. Every other table in the chunk is defined by that namespace. The rules are in
+[CONFORMANCE.md](CONFORMANCE.md), section 3:
+
+- **Namespaces** are registered names (`vnd.<organisation>.<name>`, `ext.<name>`, `dva.<name>`)
+  or, while experimental, any unregistered name such as a URL.
+- **Extension data attaches to core entities.** An attachment table's rows begin with
+  `target`, the `id` of the entity they belong to (`0` for the document), in ascending order of
+  `target`. Byte pools are allowed only when referenced from such rows.
+- **`REQUIRED` means the chunk changes what gets made.** A reader that does not know a required
+  namespace MUST refuse the file and name it. Optional extensions MUST NOT carry manufacturing
+  intent, and removing them leaves an equivalent file (the strip test).
+- A reader MUST keep an optional chunk it does not know on a lossless save, or tell the user
+  before saving without it.
+- Every EXTN chunk is listed in the DOCS `XUSE` manifest.
 
 **DEND** (16-byte payload, no tables): `u64` chunk_count (chunks before DEND), `u64` reserved.
 A file that ends without DEND, or whose count is wrong, is truncated or spliced, and readers MUST
@@ -723,7 +753,8 @@ reject it.
 A validator works in this order and reports every problem it finds, not only the first.
 
 1. **Framing**: magic, version, header length, chunk alignment and bounds, CRC, codec, DEND count,
-   chunk cardinality, DOCS first.
+   chunk cardinality, DOCS first, every EXTN chunk matched by an `XUSE` row with the same
+   `REQUIRED` flag.
 2. **Tables**: header bounds and overflow, row sizes, duplicate kinds, padding, unknown `REQUIRED`
    tables.
 3. **Values**: every `f64` finite, enums in range, strings valid UTF-8 and in bounds, `units` and
@@ -847,12 +878,19 @@ DVA 0.1  header 16 B  file 2832 B
 
 ## 16. Open for 0.2
 
-- A codec: delta coding of grid vertices plus zstd (ARCHITECTURE.md, decision 4).
+- A codec, once the rest of the architecture is settled: delta coding of grid vertices plus zstd
+  (ARCHITECTURE.md, decision 4).
+- Override layers: a stronger layer, such as a shop's nest and machine data, overrides rows of a
+  weaker one by `id` without editing it. One mechanism only, not USD's full composition.
+- One machine-readable schema file for every table, from which the layout tables in this
+  document, the reference library's structures and the validator's bounds checks are generated.
+- The lossless text form and the conformance suite ([CONFORMANCE.md](CONFORMANCE.md),
+  sections 5 and 6).
 - An optional `IDX ` chunk: a packed Hilbert R-tree over entity bounds, borrowed from FlatGeobuf,
   for viewers and nesting on very large files.
 - Nested sheets: a document that records a nester's output (sheet size, part placements,
   remnants) as instances of the parts in an order file.
 - Rolls, paper layouts, dimension styles, hatch patterns as definitions.
-- Conformance fixtures: a large traced file, a living-hinge panel, a press-fit bracket, a
-  grayscale photo engraving, and a file of known-bad inputs for validators.
+- Conformance files to start the suite: a large traced file, a living-hinge panel, a press-fit
+  bracket, a grayscale photo engraving, and known-bad inputs for validators.
 - Registration of the media types and of the `.dva` extension.

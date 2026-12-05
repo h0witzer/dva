@@ -25,6 +25,7 @@ If the answer is "ask Derek", the format has failed.
 | Path | What it is |
 |---|---|
 | [docs/BINARY-LAYOUT.md](docs/BINARY-LAYOUT.md) | The bytes: container, chunks, tables and every row layout, plus validation rules |
+| [docs/CONFORMANCE.md](docs/CONFORMANCE.md) | One format, used one way: equivalence, extension rules and registry, classes of implementation, the conformance suite, and who may claim DVA support |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Eight architectures measured against each other on traced art, stipple, perforation and a mechanical part, and why the draft is built the way it is |
 | [tools/dva.py](tools/dva.py) | Reference writer and framing dumper (Python standard library only) |
 | [tools/size_model.py](tools/size_model.py) | Writes every drawing in every encoding and prints the size tables |
@@ -47,11 +48,17 @@ the fixtures.
 | 2026-12-05 | Topology folds into geometry: chains share endpoint vertices, and there is no TOPO chunk. |
 | 2026-12-05 | The integer vertex grid stays in 0.1: opt-in, for traced and halftone art. |
 | 2026-12-05 | One file holds a whole order: parts as declared objects for nesting, each with its own holes and islands, quantity, stock (overriding the file's default), grain rule and flip rule. |
+| 2026-12-05 | Member ids are opt-in, and grouping carries no meaning. |
+| 2026-12-05 | The compression codec waits until the rest of the architecture is settled. |
+| 2026-12-05 | Licences: Community Specification License 1.0 for the spec, `MIT OR Apache-2.0` for code. |
+| 2026-12-05 | One format, used one way: no optional core, the strip test for extensions, a registry with promotion into core, and the name reserved for implementations that pass the conformance suite ([CONFORMANCE.md](docs/CONFORMANCE.md)). |
 
-## Open decisions
+## Next
 
-See [ARCHITECTURE.md](docs/ARCHITECTURE.md#still-open): collections with opt-in member ids;
-when to add a codec; and the licence, which is not chosen yet.
+- Name the Maintainer, the Editor and the Code of Conduct contacts
+  ([GOVERNANCE.md](GOVERNANCE.md), [Notices.md](Notices.md)).
+- Build the conformance suite and the lossless text form ([CONFORMANCE.md](docs/CONFORMANCE.md)).
+- The 0.2 list: [BINARY-LAYOUT.md](docs/BINARY-LAYOUT.md), section 16.
 
 ## Licence and contributing
 

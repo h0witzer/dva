@@ -266,10 +266,10 @@ typed-view discipline (C), and it rejects the rest for the reasons above.
 |---|---|
 | 2026-12-05 | Architecture B: typed tables inside the chunk container. |
 | 2026-12-05 | Topology folds into GEOM, and there is no TOPO chunk (decision 1). |
+| 2026-12-05 | The integer vertex grid stays in 0.1, opt-in per document (decision 5). |
 
 ## Still open
 
 1. **Collections with opt-in member ids?** This redefines "every entity" (decision 2).
 2. **Codec in 0.1 or 0.2?** The draft reserves the field and defers the codec (decision 4).
-3. **Keep the integer grid in 0.1?** The draft keeps it (decision 5).
-4. **Licence** for the spec text and for the code. None is chosen yet.
+3. **Licence** for the spec text and for the code. None is chosen yet.

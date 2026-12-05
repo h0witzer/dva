@@ -45,12 +45,13 @@ the fixtures.
 | 2026-12-05 | The spec lives in its own repository, not inside any one application. |
 | 2026-12-05 | Architecture: typed tables inside the chunk container ([ARCHITECTURE.md](docs/ARCHITECTURE.md), option B). |
 | 2026-12-05 | Topology folds into geometry: chains share endpoint vertices, and there is no TOPO chunk. |
+| 2026-12-05 | The integer vertex grid stays in 0.1: opt-in, for traced and halftone art. |
 | 2026-12-05 | One file holds a whole order: parts as declared objects for nesting, each with its own holes and islands, quantity, stock (overriding the file's default), grain rule and flip rule. |
 
 ## Open decisions
 
 See [ARCHITECTURE.md](docs/ARCHITECTURE.md#still-open): collections with opt-in member ids;
-when to add a codec; the integer grid; and the licence, which is not chosen yet.
+when to add a codec; and the licence, which is not chosen yet.
 
 ## Origin
 

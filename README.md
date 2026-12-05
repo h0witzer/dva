@@ -55,8 +55,7 @@ the fixtures.
 
 ## Next
 
-- Name the Maintainer, the Editor and the Code of Conduct contacts
-  ([GOVERNANCE.md](GOVERNANCE.md), [Notices.md](Notices.md)).
+- Name a second Code of Conduct contact ([Notices.md](Notices.md)).
 - Build the conformance suite and the lossless text form ([CONFORMANCE.md](docs/CONFORMANCE.md)).
 - The 0.2 list: [BINARY-LAYOUT.md](docs/BINARY-LAYOUT.md), section 16.
 

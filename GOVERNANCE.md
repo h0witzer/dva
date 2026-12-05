@@ -8,8 +8,8 @@ Community Specification Governance Policy 1.0, reproduced below.
 
 | Role | Who |
 |---|---|
-| Maintainer | to be named before this repository is published |
-| Editor | to be named before this repository is published |
+| Maintainer | Derek Van Allen (GitHub `h0witzer`) |
+| Editor | Derek Van Allen (GitHub `h0witzer`) |
 | Participants | everyone who has made a Contribution |
 
 ## How DVA uses the process
